@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Deck Patrocinadores · Arduino Day CEITEC 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600&family=Caveat:wght@700&display=swap">
+<style>
+:root {
+  --bg: #060F1C;
+  --bg-2: #0A1628;
+  --panel: #0F2442;
+  --ink: #E8F4F1;
+  --muted: #8FA9BC;
+  --primary: #2DD4BF;
+  --primary-2: #5EEAD4;
+  --accent: #D9F99D;
+  --warm: #FDE68A;
+  --rule: rgba(232,244,241,0.12);
+  --font-d: "Space Grotesk", sans-serif;
+  --font-m: "JetBrains Mono", monospace;
+  --font-b: "Inter", sans-serif;
+  --font-s: "Caveat", cursive;
+}
+html, body { margin: 0; padding: 0; background: #000; font-family: var(--font-b); }
+* { box-sizing: border-box; }
+
+section {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 90px 110px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* PCB dot grid behind everything */
+section::before {
+  content: ""; position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(45,212,191,0.22) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.ey {
+  font-family: var(--font-m); font-size: 18px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--primary);
+  display: flex; align-items: center; gap: 20px;
+}
+.ey::before { content: ""; width: 48px; height: 2px; background: var(--primary); }
+
+h1, h2, h3 { font-family: var(--font-d); letter-spacing: -0.025em; margin: 0; }
+h1 { font-size: 128px; line-height: 0.92; font-weight: 700; }
+h2 { font-size: 88px; line-height: 0.95; font-weight: 700; }
+h3 { font-size: 42px; line-height: 1.05; font-weight: 600; }
+.teal { color: var(--primary); }
+.lime { color: var(--accent); }
+.warm { color: var(--warm); }
+p { font-size: 26px; line-height: 1.45; color: var(--muted); max-width: 1250px; }
+
+/* nav footer */
+.slide-foot {
+  position: absolute; left: 110px; right: 110px; bottom: 52px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--font-m); font-size: 16px; letter-spacing: 0.14em;
+  color: var(--muted); text-transform: uppercase;
+  z-index: 2;
+}
+.slide-foot .pg {
+  color: var(--primary);
+}
+
+/* shared led dots */
+.dot-pulse {
+  display: inline-block; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--primary); box-shadow: 0 0 18px 2px var(--primary);
+  animation: blink 1.4s infinite; vertical-align: middle; margin-right: 14px;
+}
+@keyframes blink { 0%,45%,100% { opacity: 1; } 50%,95% { opacity: 0.3; } }
+
+/* flowing traces svg helper */
+.flow-svg { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.flow-svg path { fill: none; stroke: rgba(45,212,191,0.32); stroke-width: 1.5; }
+.flow-svg .f { stroke: var(--primary); stroke-width: 2; stroke-dasharray: 6 140; animation: flow 4s linear infinite; }
+.flow-svg .pad { fill: rgba(45,212,191,0.75); }
+@keyframes flow { to { stroke-dashoffset: -260; } }
+
+/* ========= SLIDE 1 — TITLE ========= */
+.s-title { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; min-height: 100%; }
+.s-title .left { position: relative; z-index: 2; }
+.s-title .right { position: relative; z-index: 2; }
+.s-title .kicker {
+  display: inline-flex; align-items: center; gap: 14px;
+  font-family: var(--font-m); font-size: 22px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--primary);
+  padding: 12px 22px; border: 1px solid rgba(45,212,191,0.35);
+  border-radius: 999px; background: rgba(45,212,191,0.06);
+  margin-bottom: 46px;
+}
+.s-title .kicker .dot-pulse { margin-right: 0; }
+.s-title h1 .sub { display: block; color: var(--primary); font-size: 0.78em; margin-top: 6px; }
+.s-title .script {
+  font-family: var(--font-s); color: var(--accent); font-size: 72px;
+  transform: rotate(-2deg); display: inline-block; margin-top: 30px;
+}
+.s-title .meta-row {
+  display: flex; gap: 24px; margin-top: 60px;
+}
+.s-title .m-card {
+  padding: 26px 32px; border-radius: 20px;
+  background: rgba(15,36,66,0.6); border: 1px solid rgba(45,212,191,0.25);
+  min-width: 220px;
+}
+.s-title .m-card .k {
+  font-family: var(--font-m); font-size: 14px; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--primary); margin-bottom: 8px;
+}
+.s-title .m-card .v { font-family: var(--font-d); font-size: 32px; font-weight: 600; line-height: 1; }
+
+.title-logo-frame {
+  padding: 32px; border-radius: 28px;
+  background: rgba(15,36,66,0.6);
+  border: 2px solid rgba(45,212,191,0.3);
+  box-shadow: 0 30px 80px -20px rgba(0,0,0,0.7);
+}
+.title-logo-frame img { width: 100%; border-radius: 16px; display: block; }
+
+/* ========= SLIDE 2 — NUMBERS ========= */
+.s-nums { display: grid; grid-template-columns: 1fr; gap: 50px; align-items: stretch; }
+.s-nums .grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
+  margin-top: 40px; position: relative; z-index: 2;
+}
+.s-nums .num-card {
+  padding: 46px 36px; border-radius: 24px;
+  background: rgba(15,36,66,0.75); border: 1px solid rgba(45,212,191,0.3);
+  position: relative; overflow: hidden;
+}
+.s-nums .num-card::before {
+  content: ""; position: absolute; top: 20px; right: 20px;
+  width: 14px; height: 14px; border-radius: 50%; background: var(--primary);
+  box-shadow: 0 0 14px var(--primary); animation: blink 1.2s infinite;
+}
+.s-nums .num-card .n {
+  font-family: var(--font-d); font-size: 120px; font-weight: 700;
+  line-height: 0.9; color: var(--primary); letter-spacing: -0.04em;
+}
+.s-nums .num-card .l {
+  font-family: var(--font-m); font-size: 16px; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--muted); margin-top: 10px;
+}
+.s-nums .num-card .b { font-size: 20px; color: var(--ink); margin-top: 14px; line-height: 1.4; }
+
+/* ========= SLIDE 3 — WHY ========= */
+.s-why .reasons {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px;
+  margin-top: 60px; position: relative; z-index: 2;
+}
+.s-why .r-card {
+  padding: 46px 36px; border-radius: 24px;
+  background: rgba(15,36,66,0.6); border: 1px solid rgba(45,212,191,0.25);
+}
+.s-why .r-card .idx {
+  font-family: var(--font-m); font-size: 14px; letter-spacing: 0.2em;
+  color: var(--accent); text-transform: uppercase;
+}
+.s-why .r-card h3 {
+  font-size: 34px; margin: 16px 0 18px; line-height: 1.05;
+}
+.s-why .r-card p { font-size: 20px; color: var(--muted); line-height: 1.45; margin: 0; }
+
+/* ========= SLIDE 4 — AUDIENCE ========= */
+.s-aud .aud-grid {
+  display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px;
+  margin-top: 40px; position: relative; z-index: 2; align-items: center;
+}
+.s-aud .aud-big {
+  font-family: var(--font-d); font-size: 280px; font-weight: 700;
+  line-height: 0.85; letter-spacing: -0.05em; color: var(--primary);
+}
+.s-aud .aud-list { display: flex; flex-direction: column; gap: 20px; }
+.s-aud .aud-item {
+  display: grid; grid-template-columns: 80px 1fr; gap: 28px;
+  align-items: center;
+  padding: 24px 28px; border-radius: 18px;
+  background: rgba(15,36,66,0.5); border: 1px solid rgba(45,212,191,0.2);
+}
+.s-aud .aud-item .n {
+  font-family: var(--font-d); font-size: 44px; font-weight: 700; color: var(--accent); line-height: 1;
+}
+.s-aud .aud-item .t { font-size: 22px; font-family: var(--font-d); font-weight: 600; }
+.s-aud .aud-item .s { font-size: 15px; color: var(--muted); font-family: var(--font-m); letter-spacing: 0.08em; margin-top: 4px; }
+
+/* ========= SLIDE 5 — TIERS ========= */
+.s-tiers .tiers {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px;
+  margin-top: 50px; position: relative; z-index: 2;
+}
+.s-tiers .tier {
+  padding: 48px 36px; border-radius: 26px;
+  background: rgba(15,36,66,0.7); border: 1.5px solid rgba(45,212,191,0.25);
+  display: flex; flex-direction: column; position: relative; overflow: hidden;
+}
+.s-tiers .tier.gold {
+  background: linear-gradient(160deg, rgba(217,249,157,0.18) 0%, rgba(15,36,66,0.8) 60%);
+  border-color: rgba(217,249,157,0.55);
+  transform: translateY(-14px);
+  box-shadow: 0 40px 80px -20px rgba(217,249,157,0.15);
+}
+.s-tiers .tier.gold::after {
+  content: "DESTAQUE"; position: absolute; top: 22px; right: 22px;
+  font-family: var(--font-m); font-size: 11px; letter-spacing: 0.22em;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--accent); color: var(--bg); font-weight: 700;
+}
+.s-tiers .tier .tname {
+  font-family: var(--font-d); font-weight: 700; font-size: 48px;
+  letter-spacing: -0.02em; line-height: 1;
+}
+.s-tiers .tier .tsub {
+  font-family: var(--font-m); font-size: 13px; letter-spacing: 0.2em;
+  color: var(--muted); text-transform: uppercase; margin-top: 8px;
+}
+.s-tiers .tier ul {
+  list-style: none; padding: 0; margin: 32px 0 0;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.s-tiers .tier li {
+  font-size: 17px; line-height: 1.4; color: var(--ink);
+  display: flex; gap: 12px; align-items: flex-start;
+}
+.s-tiers .tier li::before {
+  content: "▸"; color: var(--primary); flex-shrink: 0; font-size: 18px;
+}
+.s-tiers .tier.gold li::before { color: var(--accent); }
+
+/* ========= SLIDE 6 — BENEFITS ========= */
+.s-benefits .ben-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px;
+  margin-top: 50px; position: relative; z-index: 2;
+}
+.s-benefits .ben {
+  padding: 34px 32px; border-radius: 18px;
+  background: rgba(15,36,66,0.55); border: 1px solid rgba(45,212,191,0.22);
+  display: grid; grid-template-columns: 60px 1fr; gap: 24px; align-items: center;
+}
+.s-benefits .ben .ic {
+  width: 60px; height: 60px; border-radius: 14px;
+  background: rgba(45,212,191,0.12); border: 1.5px solid var(--primary);
+  display: grid; place-items: center;
+  font-family: var(--font-m); font-weight: 700; color: var(--primary);
+  font-size: 20px;
+}
+.s-benefits .ben .tx { font-size: 22px; font-weight: 600; line-height: 1.3; font-family: var(--font-d); }
+.s-benefits .ben .tx small { display: block; color: var(--muted); font-family: var(--font-b); font-weight: 400; font-size: 16px; margin-top: 4px; }
+
+/* ========= SLIDE 7 — SCHEDULE ========= */
+.s-sched .sched {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px;
+  margin-top: 44px; position: relative; z-index: 2;
+}
+.s-sched .col h3 {
+  font-family: var(--font-m); font-size: 18px; letter-spacing: 0.22em;
+  text-transform: uppercase; color: var(--accent); font-weight: 700;
+  padding: 10px 20px; border: 1.5px dashed rgba(217,249,157,0.4);
+  border-radius: 999px; display: inline-block; margin-bottom: 24px;
+}
+.s-sched .row {
+  display: grid; grid-template-columns: 100px 1fr; gap: 28px;
+  padding: 20px 0; border-bottom: 1px solid rgba(232,244,241,0.1);
+  align-items: baseline;
+}
+.s-sched .row .t {
+  font-family: var(--font-m); color: var(--primary);
+  font-size: 18px; font-weight: 700;
+}
+.s-sched .row .l { font-size: 21px; font-family: var(--font-d); font-weight: 600; }
+.s-sched .row .s { font-size: 15px; color: var(--muted); margin-top: 4px; }
+
+/* ========= SLIDE 8 — CTA ========= */
+.s-cta { display: grid; place-items: center; text-align: center; min-height: 100%; }
+.s-cta .inner { position: relative; z-index: 2; max-width: 1400px; }
+.s-cta h1 { font-size: 160px; line-height: 0.88; letter-spacing: -0.04em; }
+.s-cta h1 .line { color: var(--primary); display: block; }
+.s-cta .sub {
+  font-family: var(--font-s); color: var(--accent); font-size: 80px;
+  transform: rotate(-2deg); margin-top: 36px; line-height: 1;
+}
+.s-cta .contact {
+  margin-top: 80px; display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.s-cta .c-card {
+  padding: 36px 30px; border-radius: 22px;
+  background: rgba(15,36,66,0.7); border: 1px solid rgba(45,212,191,0.3);
+  text-align: left;
+}
+.s-cta .c-card .k {
+  font-family: var(--font-m); font-size: 14px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--primary); margin-bottom: 10px;
+}
+.s-cta .c-card .v { font-family: var(--font-d); font-size: 26px; font-weight: 600; line-height: 1.2; }
+.s-cta .c-card .s { font-size: 16px; color: var(--muted); margin-top: 6px; }
+
+/* big decorative LEDs on CTA */
+.big-led {
+  position: absolute; border-radius: 50%;
+  width: 24px; height: 24px;
+  animation: blink 1.6s infinite;
+}
+</style>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+<!-- SLIDE 1 — TITLE -->
+<section class="s-title" data-label="Capa">
+  <svg class="flow-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <path d="M0 200 H400 L440 240 H800"/>
+    <path d="M0 900 H300 L340 860 H700"/>
+    <path d="M1920 180 H1500 L1460 220 H1200"/>
+    <path class="f" d="M0 540 H500 L540 500 H900 L940 540 H1420 L1460 500 H1920"/>
+    <path class="f" d="M0 620 H400 L440 660 H820 L860 620 H1300 L1340 660 H1920"/>
+    <circle class="pad" cx="0" cy="540" r="6"/><circle class="pad" cx="1920" cy="540" r="6"/>
+  </svg>
+
+  <div class="left">
+    <div class="kicker"><span class="dot-pulse"></span> Proposta de Patrocínio · 2026</div>
+    <h1>Arduino Day<span class="sub">CEITEC 2026</span></h1>
+    <div class="script">conecte sua marca ao futuro</div>
+    <div class="meta-row">
+      <div class="m-card">
+        <div class="k">Data</div>
+        <div class="v">30 ABR<br/>2026</div>
+      </div>
+      <div class="m-card">
+        <div class="k">Público</div>
+        <div class="v">250+<br/>pessoas</div>
+      </div>
+      <div class="m-card">
+        <div class="k">Local</div>
+        <div class="v">CEITEC<br/>Itapipoca · CE</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="title-logo-frame">
+      <img src="assets/logo-ceitec-arduino-day.png" alt="Arduino Day CEITEC" />
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>CEITEC · ITAPIPOCA · CE</span>
+    <span class="pg">01 / 08</span>
+  </div>
+</section>
+
+<!-- SLIDE 2 — NUMBERS -->
+<section class="s-nums" data-label="Por que apoiar">
+  <div class="ey">// 02 · Os números que contam</div>
+  <h2>Um dia.<br/>Muito <span class="teal">impacto.</span></h2>
+  <p>Não é só um evento escolar — é o maior encontro maker da região, com cobertura da mídia local, 250+ alunos engajados e presença da comunidade.</p>
+
+  <div class="grid">
+    <div class="num-card">
+      <div class="n">250+</div>
+      <div class="l">Alunos</div>
+      <div class="b">Rede municipal e estadual, protagonistas do dia.</div>
+    </div>
+    <div class="num-card">
+      <div class="n">08h</div>
+      <div class="l">De evento</div>
+      <div class="b">Das 08h ao encerramento, presença contínua.</div>
+    </div>
+    <div class="num-card">
+      <div class="n">12+</div>
+      <div class="l">Escolas envolvidas</div>
+      <div class="b">Rede municipal + escolas convidadas do estado.</div>
+    </div>
+    <div class="num-card">
+      <div class="n">5k+</div>
+      <div class="l">Alcance digital</div>
+      <div class="b">Instagram CEITEC, rádios locais e imprensa.</div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>ARDUINO DAY CEITEC 2026</span>
+    <span class="pg">02 / 08</span>
+  </div>
+</section>
+
+<!-- SLIDE 3 — WHY -->
+<section class="s-why" data-label="Por que patrocinar">
+  <div class="ey">// 03 · Por que investir aqui</div>
+  <h2>Uma marca.<br/>Quatro territórios <span class="teal">ganhos.</span></h2>
+
+  <div class="reasons">
+    <div class="r-card">
+      <div class="idx">01 — Propósito</div>
+      <h3>Educação tecnológica de ponta</h3>
+      <p>Sua marca associada à democratização do pensamento computacional no interior do Ceará. É mais que ROI — é legado.</p>
+    </div>
+    <div class="r-card">
+      <div class="idx">02 — Alcance</div>
+      <h3>Presença regional consolidada</h3>
+      <p>O CEITEC é polo de referência em robótica educacional. Seu logo circula por escolas, famílias e autoridades municipais.</p>
+    </div>
+    <div class="r-card">
+      <div class="idx">03 — Exposição</div>
+      <h3>Cobertura multicanal</h3>
+      <p>Backdrop, banners, cards digitais, vídeos promocionais, imprensa municipal e Instagram oficial do CEITEC.</p>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>ARDUINO DAY CEITEC 2026</span>
+    <span class="pg">03 / 08</span>
+  </div>
+</section>
+
+<!-- SLIDE 4 — AUDIENCE -->
+<section class="s-aud" data-label="Público-alvo">
+  <div class="ey">// 04 · Quem vai estar lá</div>
+  <h2>O público que sua marca<br/>precisa <span class="teal">alcançar.</span></h2>
+
+  <div class="aud-grid">
+    <div class="aud-big">250+</div>
+    <div class="aud-list">
+      <div class="aud-item"><div class="n">180</div><div><div class="t">Alunos da rede municipal</div><div class="s">ensino fundamental 2 & médio</div></div></div>
+      <div class="aud-item"><div class="n">40</div><div><div class="t">Alunos convidados da rede estadual</div><div class="s">escolas parceiras da região</div></div></div>
+      <div class="aud-item"><div class="n">15</div><div><div class="t">Professores & oficineiros</div><div class="s">educadores em tecnologia</div></div></div>
+      <div class="aud-item"><div class="n">80+</div><div><div class="t">Pais, comunidade & autoridades</div><div class="s">presença ao longo do dia</div></div></div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>ARDUINO DAY CEITEC 2026</span>
+    <span class="pg">04 / 08</span>
+  </div>
+</section>
+
+<!-- SLIDE 5 — TIERS -->
+<section class="s-tiers" data-label="Cotas">
+  <div class="ey">// 05 · Cotas de patrocínio</div>
+  <h2>Escolha o nível<br/>do seu <span class="teal">protagonismo.</span></h2>
+
+  <div class="tiers">
+    <div class="tier">
+      <div class="tname">Bronze</div>
+      <div class="tsub">Apoio institucional</div>
+      <ul>
+        <li>Logo no painel de parceiros</li>
+        <li>Divulgação no material digital</li>
+        <li>Certificado de apoiador oficial</li>
+        <li>Menção nas redes sociais</li>
+      </ul>
+    </div>
+    <div class="tier gold">
+      <div class="tname lime">Ouro</div>
+      <div class="tsub">Cota principal</div>
+      <ul>
+        <li>Logo em destaque em todo material</li>
+        <li>Fala institucional na abertura</li>
+        <li>Presença no backdrop principal</li>
+        <li>Menção no cerimonial do evento</li>
+        <li>Estande prioritário no espaço patrocinadores</li>
+        <li>Divulgação dedicada em redes sociais</li>
+      </ul>
+    </div>
+    <div class="tier">
+      <div class="tname">Prata</div>
+      <div class="tsub">Apoio estratégico</div>
+      <ul>
+        <li>Logo em banners e mídia digital</li>
+        <li>Divulgação em redes sociais</li>
+        <li>Estande no espaço patrocinadores</li>
+        <li>Menção no cerimonial</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>ARDUINO DAY CEITEC 2026</span>
+    <span class="pg">05 / 08</span>
+  </div>
+</section>
+
+<!-- SLIDE 6 — BENEFITS -->
+<section class="s-benefits" data-label="Contrapartidas">
+  <div class="ey">// 06 · Contrapartidas ao patrocinador</div>
+  <h2>O que sua marca<br/><span class="teal">leva de volta.</span></h2>
+
+  <div class="ben-grid">
+    <div class="ben"><div class="ic">⬛</div><div class="tx">Exposição da marca no evento<small>backdrop, banners, estande e material impresso</small></div></div>
+    <div class="ben"><div class="ic">@</div><div class="tx">Divulgação em redes sociais<small>Instagram CEITEC + redes institucionais</small></div></div>
+    <div class="ben"><div class="ic">⊞</div><div class="tx">Inserção em banner oficial<small>palco principal + áreas de circulação</small></div></div>
+    <div class="ben"><div class="ic">♪</div><div class="tx">Menção no cerimonial<small>abertura, intervalos e encerramento</small></div></div>
+    <div class="ben"><div class="ic">▶</div><div class="tx">Presença em backdrop<small>fundo de fotos oficiais e entrevistas</small></div></div>
+    <div class="ben"><div class="ic">✓</div><div class="tx">Certificado de parceria<small>reconhecimento formal do CEITEC + Clube de Robótica Criativa</small></div></div>
+  </div>
+
+  <div class="slide-foot">
+    <span>ARDUINO DAY CEITEC 2026</span>
+    <span class="pg">06 / 08</span>
+  </div>
+</section>
+
+<!-- SLIDE 7 — SCHEDULE -->
+<section class="s-sched" data-label="Programação">
+  <div class="ey">// 07 · Programação oficial</div>
+  <h2>Um dia inteiro<br/>de <span class="teal">visibilidade</span>.</h2>
+
+  <div class="sched">
+    <div class="col">
+      <h3>☀ Manhã</h3>
+      <div class="row"><div class="t">08:00</div><div><div class="l">Credenciamento & recepção</div><div class="s">Acolhimento musical e recepção dos participantes</div></div></div>
+      <div class="row"><div class="t">08:30</div><div><div class="l">Abertura oficial</div><div class="s">Pronunciamentos + fala dos patrocinadores Ouro</div></div></div>
+      <div class="row"><div class="t">09:00</div><div><div class="l">Mostra Maker CEITEC</div><div class="s">Visitação aos projetos dos alunos</div></div></div>
+      <div class="row"><div class="t">10:00</div><div><div class="l">Oficinas práticas</div><div class="s">Uma oficina por sala — iniciante, sensores, criativa</div></div></div>
+      <div class="row"><div class="t">11:30</div><div><div class="l">Demonstração especial</div><div class="s">Apresentação destaque do ano</div></div></div>
+    </div>
+    <div class="col">
+      <h3>🌙 Tarde</h3>
+      <div class="row"><div class="t">13:00</div><div><div class="l">Arena Desafio Arduino</div><div class="s">Corrida + quiz + desafio lógico</div></div></div>
+      <div class="row"><div class="t">14:30</div><div><div class="l">Palestra interativa</div><div class="s">Arduino e o futuro da educação</div></div></div>
+      <div class="row"><div class="t">15:30</div><div><div class="l">Projetos inovadores</div><div class="s">Robótica · Cultura Maker · Desenho Artístico sobre Tecnologia</div></div></div>
+      <div class="row"><div class="t">16:30</div><div><div class="l">Premiação · medalhas & troféu</div><div class="s">Equipe vencedora leva troféu + medalhas por categoria</div></div></div>
+      <div class="row"><div class="t">17:00</div><div><div class="l">Encerramento</div><div class="s">Agradecimentos + próximos passos</div></div></div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>ARDUINO DAY CEITEC 2026</span>
+    <span class="pg">07 / 08</span>
+  </div>
+</section>
+
+<!-- SLIDE 8 — CTA -->
+<section class="s-cta" data-label="Vamos construir juntos">
+  <svg class="flow-svg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <path class="f" d="M0 200 H500 L540 160 H1000 L1040 200 H1920"/>
+    <path class="f" d="M0 900 H500 L540 940 H1000 L1040 900 H1920"/>
+    <path d="M100 400 H500"/><path d="M100 500 H450"/><path d="M100 600 H520"/>
+    <path d="M1820 400 H1420"/><path d="M1820 500 H1470"/><path d="M1820 600 H1400"/>
+  </svg>
+
+  <div class="big-led" style="top: 15%; left: 10%; background: #5EEAD4; box-shadow: 0 0 24px 4px #5EEAD4;"></div>
+  <div class="big-led" style="top: 20%; right: 12%; background: #D9F99D; box-shadow: 0 0 24px 4px #D9F99D; animation-delay: 0.3s;"></div>
+  <div class="big-led" style="bottom: 18%; left: 14%; background: #FDE68A; box-shadow: 0 0 24px 4px #FDE68A; animation-delay: 0.6s;"></div>
+  <div class="big-led" style="bottom: 14%; right: 10%; background: #5EEAD4; box-shadow: 0 0 24px 4px #5EEAD4; animation-delay: 0.1s;"></div>
+
+  <div class="inner">
+    <h1>
+      Vamos construir <br/>
+      <span class="line">juntos?</span>
+    </h1>
+    <div class="sub">sua marca + nosso futuro</div>
+
+    <div class="contact">
+      <div class="c-card">
+        <div class="k">Coordenação</div>
+        <div class="v">Prof. Genezio de Lavor</div>
+        <div class="s">Coordenador Geral</div>
+      </div>
+      <div class="c-card">
+        <div class="k">Realização</div>
+        <div class="v">CEITEC + Clube de Robótica</div>
+        <div class="s">Clube de Robótica Criativa de Itapipoca</div>
+      </div>
+      <div class="c-card">
+        <div class="k">Contato</div>
+        <div class="v">@ceitecitapipoca</div>
+        <div class="s">Instagram oficial</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide-foot">
+    <span>ARDUINO DAY CEITEC 2026</span>
+    <span class="pg">08 / 08</span>
+  </div>
+</section>
+
+</deck-stage>
+
+<script src="deck-stage.js"></script>
+</body>
+</html>
